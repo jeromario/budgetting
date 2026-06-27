@@ -1,0 +1,12 @@
+package com.jeffersonandrade.budgetting.infrastructure.persistence.repository;
+
+import com.jeffersonandrade.budgetting.domain.Category;
+import com.jeffersonandrade.budgetting.infrastructure.persistence.entity.TransactionEntity;
+import org.springframework.data.repository.CrudRepository;
+
+import java.util.List;
+import java.util.UUID;
+
+public interface TransactionEntityRepository extends CrudRepository<TransactionEntity, UUID> {
+    List<TransactionEntity> findAllByCategory(Category category);
+}
